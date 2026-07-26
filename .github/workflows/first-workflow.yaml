@@ -30,7 +30,9 @@ jobs:
       steps:
         - name: echo a string
           run: Write-Output "Windows String"
-        - name: Error Step
-          run: doesnotexists
+
+        # commented out b/c no longer need to force error
+        # - name: Error Step
+        #   run: doesnotexists
 
                 
