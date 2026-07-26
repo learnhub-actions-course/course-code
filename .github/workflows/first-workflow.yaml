@@ -1,0 +1,18 @@
+# could have used the .tml file extension instead
+
+name: First Workflow
+
+# this workflow will trigger on push event
+on: [push]
+
+jobs:
+    run-shell-commands:
+        runs-on: ubuntu-latest
+        steps:
+            - name: echo a string
+              run: echo "Hellow World"
+            - name: Multiline Command
+              run: |
+                node -v
+                npm -v
+                
