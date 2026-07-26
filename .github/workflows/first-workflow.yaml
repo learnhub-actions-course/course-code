@@ -5,14 +5,32 @@ name: First Workflow
 # this workflow will trigger on push event
 on: [push]
 
+# each job runs on its own runner machine
 jobs:
     run-shell-commands:
-        runs-on: ubuntu-latest
-        steps:
-            - name: echo a string
-              run: echo "Hellow World"
-            - name: Multiline Command
-              run: |
-                node -v
-                npm -v
+      runs-on: ubuntu-latest
+      steps:
+          - name: echo a string
+            run: echo "Hellow World"
+          - name: Multiline Command
+            run: |
+              node -v
+              npm -v
+
+    # jobs run in parallel unless specifically defined otherwise
+    parallel-job-macos:
+      runs-on: macos-latest
+      steps:
+        - name: View SW Version
+          run: sw_vers
+
+    dependent-job:
+      runs-on: windows-latest
+      needs: run-shell-commands # this job will only run after run-shell-commands is done
+      steps:
+        - name: echo a string
+          run: Write-Output "Windows String"
+        - name: Error Step
+          run: doesnotexists
+
                 
